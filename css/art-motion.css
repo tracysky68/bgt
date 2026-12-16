@@ -1,0 +1,59 @@
+.hero-right .hero-float{left:6%;bottom:12%}
+.hero-right>img{position:absolute;inset:0}
+.hero-btns{flex-wrap:wrap}
+.hero-note{position:relative;margin-top:40px}
+.hero-note::before{content:"";position:absolute;width:108px;height:108px;top:-69px;left:calc(50% - 54px);background:url(../assets/feature-icons-handdrawn/emotion-art.svg) center/contain no-repeat}
+.hero-note .feeling-tags span{border-radius:52% 48% 60% 40% / 44% 60% 40% 56%}
+.feeling-tags span:nth-child(2){background:#f59e85}
+.feeling-tags span:nth-child(3){background:#e1daef}
+.feeling-tags span:nth-child(4){background:#c6e3e8}
+.feeling-tags span:first-child{background:#ffdb72}
+.art-stroke{display:block;width:72%;max-width:6.7em;height:.29em;margin:.02em 0 -.18em;overflow:visible}
+.art-wave{position:absolute;bottom:-1px;left:0;width:100%;height:clamp(22px,4vw,68px);z-index:4;pointer-events:none}
+.emotion-hero{padding-bottom:clamp(70px,8vw,120px)}
+.hero-right{border-radius:46% 0 0 40% / 26% 0 0 36%}
+.hero-right:before{opacity:.38}
+@media(max-width:1050px){.hero-right{border-radius:50% 50% 0 0 / 14% 14% 0 0}.hero-right .hero-float{bottom:16%}}
+@media(max-width:680px){.hero-note{margin-top:52px}.hero-note::before{width:88px;height:88px;left:calc(50% - 44px);top:-60px}.hero-left .hero-btns a{padding:12px 16px}.hero-left h1{font-size:clamp(30px,8.4vw,44px)}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes paper-rise{from{opacity:0;transform:translateY(28px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+ @keyframes ink-open{from{clip-path:circle(0 at 58% 48%);transform:scale(1.1)}to{clip-path:circle(82% at 58% 48%);transform:none}}
+ @keyframes sketch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes rock{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+ @keyframes roll{to{transform:translateX(-50%)}}
+ .art-stroke path{stroke-dasharray:1;animation:sketch .85s .52s ease-out backwards}
+ .hero-right>img{animation:ink-open 1.2s cubic-bezier(.2,.7,.2,1) backwards}
+ .hero-left>*,.hero-layout>div>*,.hero-float,.hero-note,.art-arrive{animation:paper-rise .78s var(--delay,0s) cubic-bezier(.18,.8,.26,1) backwards}
+ .hero-left>h1,.hero-layout h1{--delay:.12s}
+ .hero-sub,.hero-layout .hero-lead{--delay:.25s}
+ .hero-desc,.hero-layout .emotion-link{--delay:.36s}
+ .hero-btns,.hero-note{--delay:.46s}
+ .hero-float{--delay:.75s}
+ .hero>svg:not(.art-wave),.hero-note::before,.feeling-tags span{animation:rock 3s ease-in-out infinite}
+ .hero>svg:not(.art-wave){animation-duration:5s}
+ .feeling-tags span{animation-duration:2.4s}
+ .feeling-tags span:nth-child(2){animation-delay:-.4s}
+ .feeling-tags span:nth-child(3){animation-delay:-.8s}
+ .feeling-tags span:nth-child(4){animation-delay:-1.2s}
+ .feeling-tags span:nth-child(5){animation-delay:-1.6s}
+ .art-wave path{animation:roll 14s linear infinite;transform-box:fill-box}
+ .book-photo img{transition:transform .45s}
+ .emotion-book:hover .book-photo img{transform:scale(.96) rotate(-1deg)}
+}
+@media(prefers-reduced-motion:reduce){.fade-up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+body{overflow-x:clip}
+.hero-left h1{font-size:clamp(29px,4.45vw,68px);text-wrap:pretty}
+.hero-right .art-controls{position:absolute;top:6%;right:6%;z-index:5;display:flex;background:#fffaf1ed;border-radius:32px;box-shadow:0 3px 15px #35230c20}
+.art-controls button{cursor:pointer;border:0;background:transparent;width:44px;height:44px;border-radius:50%;font-size:20px;color:#355d50}
+.art-controls button:hover,.art-controls button:focus-visible{background:#ffe2ab}
+.art-controls button:nth-child(2){font-size:14px}
+.hero-right .next-photo{opacity:0;transition:opacity 1s;animation:none}
+.hero-right .next-photo.active{opacity:1}
+@media(max-width:680px){
+ .hero-left h1{font-size:clamp(26px,8vw,40px)}
+ .hero-left{padding-top:42px}
+ .nav:has(.nav-links>li:nth-child(10)){height:194px}
+ .emotion-hero{margin-top:194px;padding-top:32px}
+ .hero-right .art-controls{top:14%}
+}
+@media(prefers-reduced-motion:reduce){.hero-right .next-photo{transition:none}}
